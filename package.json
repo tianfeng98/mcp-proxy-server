@@ -1,11 +1,12 @@
 {
   "name": "mcp-proxy-server",
-  "module": "src/index.ts",
+  "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun run src/index.ts",
-    "dev": "bun --watch src/index.ts",
+    "start": "bun run index.ts",
+    "dev": "bun --watch index.ts",
+    "build": "bun build --compile ./index.ts --outfile dist/mcp-proxy-server",
     "test": "bun test"
   },
   "devDependencies": {

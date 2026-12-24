@@ -17,7 +17,18 @@ function startProxy(upstreamUrl: string) {
   const server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
-    fetch: createProxyHandler(loadConfig({ UPSTREAM_URL: upstreamUrl })),
+    fetch: createProxyHandler(
+      loadConfig({
+        env: {
+          HOST: "127.0.0.1",
+          PORT: "3668",
+          UPSTREAM_URL: upstreamUrl,
+          LOG_DIR: "log",
+        },
+        args: [],
+        envFile: null,
+      }),
+    ),
   });
   servers.push(server);
   return `http://127.0.0.1:${server.port}`;

@@ -19,7 +19,17 @@ function startUpstream(handler: (req: Request) => Response | Promise<Response>) 
 }
 
 function startProxy(env: Record<string, string> = {}) {
-  const config = loadConfig(env);
+  const config = loadConfig({
+    env: {
+      HOST: "127.0.0.1",
+      PORT: "3668",
+      UPSTREAM_URL: "http://127.0.0.1:3667/mcp",
+      LOG_DIR: "log",
+      ...env,
+    },
+    args: [],
+    envFile: null,
+  });
   const server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
